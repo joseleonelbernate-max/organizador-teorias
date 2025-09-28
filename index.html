@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Comparación: Teorías Pedagógicas Contemporáneas</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --glass: rgba(255,255,255,0.04);
+      --accent-1:#2f8fd1; /* constructivismo - azul */
+      --accent-2:#2fbf82; /* cognitivismo - verde */
+      --accent-3:#ff8a3d; /* descubrimiento - naranja */
+      --muted:#b7c0cc;
+      --card-radius:16px;
+      --max-w:1100px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.6);
+      font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    html,body{height:100%;margin:0;background:
+      radial-gradient(1200px 600px at 0% 10%, rgba(47,143,209,0.08), transparent 6%),
+      radial-gradient(900px 400px at 100% 90%, rgba(255,138,61,0.06), transparent 6%),
+      var(--bg);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .wrap{max-width:var(--max-w);margin:32px auto;padding:28px;}
+    header{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+    .logo{
+      width:84px;height:84px;border-radius:18px;background:linear-gradient(135deg,var(--accent-1),var(--accent-3));
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:22px;box-shadow:var(--shadow);
+    }
+    h1{margin:0;font-size:28px;line-height:1.05}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+    /* Main cards grid */
+    .grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
+    @media(min-width:940px){.grid{grid-template-columns: 1fr 380px}}
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--card-radius);padding:18px;box-shadow:var(--shadow);backdrop-filter: blur(6px)}
+    .comparison{display:grid;grid-template-columns: repeat(3,1fr);gap:12px}
+    .theory{
+      border-radius:14px;padding:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      min-height:380px;position:relative;overflow:hidden;
+    }
+    .theory .head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    .swatch{width:12px;height:48px;border-radius:8px;margin-right:8px}
+    .title{font-size:18px;font-weight:700}
+    .subtitle{font-size:12px;color:var(--muted);margin-top:4px}
+    .section{margin:10px 0;padding:10px;border-radius:10px;background:var(--glass)}
+    .section h4{margin:0 0 8px 0;font-size:14px}
+    .section p{margin:0;color:#dfe9f6;font-size:13px;line-height:1.35}
+    /* popup buttons */
+    .btn-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    .btn{
+      border:none;padding:8px 12px;border-radius:10px;background:transparent;color:var(--muted);
+      box-shadow:inset 0 -2px 0 rgba(0,0,0,0.25);cursor:pointer;font-weight:600
+    }
+    .btn:active{transform:translateY(1px)}
+    .accent1{color:var(--accent-1)} .accent2{color:var(--accent-2)} .accent3{color:var(--accent-3)}
+    /* side column */
+    .side{display:flex;flex-direction:column;gap:12px}
+    .card-small{padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
+    .legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .legend .item{display:flex;gap:8px;align-items:center}
+    .circle{width:14px;height:14px;border-radius:4px}
+    /* bar-chart (SVG) */
+    .chart-wrap{padding:10px}
+    /* modal */
+    .modal{
+      position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.65);
+      z-index:70;padding:24px;
+    }
+    .modal.show{display:flex}
+    .modal-card{width:100%;max-width:980px;background:#071122;border-radius:14px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,0.7)}
+    .modal .close{background:transparent;border:none;color:var(--muted);font-weight:700;cursor:pointer;float:right}
+    .media-row{display:grid;grid-template-columns:1fr 300px;gap:12px}
+    @media(max-width:920px){.media-row{grid-template-columns:1fr}}
+    .illustration{width:100%;height:220px;border-radius:10px;object-fit:cover}
+    .video-frame{width:100%;height:180px;border-radius:8px;border:0}
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+    /* fancy badges */
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px}
+    /* subtle hover */
+    .theory:hover{transform:translateY(-6px);transition:all .28s ease}
+    /* small util */
+    .muted{color:var(--muted);font-size:13px}
+    .center{text-align:center}
+    /* small images row */
+    .img-row{display:flex;gap:8px;margin-top:10px}
+    .img-row img{width:calc(33.333% - 6px);height:80px;border-radius:8px;object-fit:cover}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">TP</div>
+      <div>
+        <h1>Comparación visual: <br>Teorías pedagógicas contemporáneas</h1>
+        <p class="lead">Constructivismo · Cognitivismo · Aprendizaje por descubrimiento — Principios, roles y aplicaciones digitales con ejemplos multimedia.</p>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- main panel -->
+      <section class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div class="muted">Cuadro comparativo interactivo</div>
+            <h2 style="margin:6px 0 0">Tres teorías — una vista integrada</h2>
+          </div>
+          <div style="text-align:right">
+            <div class="badge" style="background:linear-gradient(90deg,var(--accent-1),var(--accent-3));color:#041023">Interactivo · Multimedia</div>
+            <div class="muted" style="margin-top:8px">Haz clic en "Ver +" en cualquier tarjeta para abrir recursos.</div>
+          </div>
+        </div>
+
+        <hr style="border:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.04),transparent);margin:14px 0 18px">
+
+        <div class="comparison">
+          <!-- Constructivismo -->
+          <article class="theory" aria-labelledby="t1">
+            <div class="head">
+              <div class="swatch" style="background:linear-gradient(180deg,var(--accent-1),#1b6fb0)"></div>
+              <div>
+                <div class="title" id="t1">Constructivismo</div>
+                <div class="subtitle">Aprendizaje como construcción social y significativa</div>
+              </div>
+            </div>
+
+            <div class="section">
+              <h4>💡 Principios fundamentales</h4>
+              <p>El aprendizaje es construcción activa del sujeto. Se prioriza la colaboración, el intercambio de saberes y resolver problemas reales con sentido contextual.</p>
+            </div>
+
+            <div class="section">
+              <h4>👨‍🏫 Rol del docente</h4>
+              <p>Facilitador, mediador y diseñador de actividades auténticas y proyectos colaborativos que relacionan contenidos y contexto.</p>
+            </div>
+
+            <div class="section">
+              <h4>👩‍🎓 Rol del estudiante</h4>
+              <p>Participante activo: experimenta, reflexiona, articula saberes previos y crea nuevas comprensiones con autonomía crítica.</p>
+              <div class="img-row" style="margin-top:10px">
+                <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6f3b8528c3f0b7d71df3e1e0ce7b6a6f" alt="alumnos colaborando">
+                <img src="https://images.unsplash.com/photo-1556821843-9b1d2a3b6b0f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=bcd2bbd26b2ee0e7b9d0f5c6c2d8d1b1" alt="trabajo en grupo">
+                <img src="https://images.unsplash.com/photo-1511974035430-5de47d3b95da?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=4d6e9b7d9f3db6c1c3f2b5db7d9b8c2a" alt="docente guiando">
+              </div>
+            </div>
+
+            <div style="margin-top:10px" class="btn-row">
+              <button class="btn accent1" data-open="m-construct">Ver + (multimedia)</button>
+              <button class="btn accent1" onclick="highlight('construct')">Resaltar en gráfico</button>
+            </div>
+          </article>
+
+          <!-- Cognitivismo -->
+          <article class="theory" aria-labelledby="t2">
+            <div class="head">
+              <div class="swatch" style="background:linear-gradient(180deg,var(--accent-2),#1fa766)"></div>
+              <div>
+                <div class="title" id="t2">Cognitivismo</div>
+                <div class="subtitle">Estructuras mentales, esquemas y metacognición</div>
+              </div>
+            </div>
+
+            <div class="section">
+              <h4>💡 Principios fundamentales</h4>
+              <p>El aprendizaje modifica estructuras cognitivas: se trabaja sobre esquemas, componentes y estrategias metacognitivas para enseñar el "acto inteligente".</p>
+            </div>
+
+            <div class="section">
+              <h4>👨‍🏫 Rol del docente</h4>
+              <p>Mediador que diseña actividades para activar esquemas, modelar estrategias y fomentar la autorregulación cognitiva.</p>
+            </div>
+
+            <div class="section">
+              <h4>👩‍🎓 Rol del estudiante</h4>
+              <p>Procesa, organiza y almacena información; utiliza planificación y monitoreo metacognitivo para resolver problemas.</p>
+
+              <div class="img-row" style="margin-top:10px">
+                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=76a8f3c9a9b4b2e2f636c5b6e5a3f6c1" alt="planificacion estudio">
+                <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=0a2b3a6e6b7d8b9c0d1e2f3a4b5c6d7e" alt="mapa conceptual digital">
+                <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7aa0b1f0b8a2c3d4e5f6a7b8c9d0e1f2" alt="student thinking">
+              </div>
+            </div>
+
+            <div style="margin-top:10px" class="btn-row">
+              <button class="btn accent2" data-open="m-cogni">Ver + (multimedia)</button>
+              <button class="btn accent2" onclick="highlight('cogni')">Resaltar en gráfico</button>
+            </div>
+          </article>
+
+          <!-- Aprendizaje por descubrimiento -->
+          <article class="theory" aria-labelledby="t3">
+            <div class="head">
+              <div class="swatch" style="background:linear-gradient(180deg,var(--accent-3),#ff6f08)"></div>
+              <div>
+                <div class="title" id="t3">Aprendizaje por descubrimiento</div>
+                <div class="subtitle">Exploración, motivación y experimentación</div>
+              </div>
+            </div>
+
+            <div class="section">
+              <h4>💡 Principios fundamentales</h4>
+              <p>El conocimiento se manifiesta a través de la experiencia y la indagación: aprender a aprender por medio de la exploración y la curiosidad.</p>
+            </div>
+
+            <div class="section">
+              <h4>👨‍🏫 Rol del docente</h4>
+              <p>Diseñador de situaciones-problema, preguntas socráticas y entornos que estimulen la investigación autónoma.</p>
+            </div>
+
+            <div class="section">
+              <h4>👩‍🎓 Rol del estudiante</h4>
+              <p>Protagonista: formula hipótesis, investiga, experimenta y reorganiza información mediante la creatividad.</p>
+
+              <div class="img-row" style="margin-top:10px">
+                <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6b2c8a7d3e5f4a2b1c0d9e8f7a6b5c4d" alt="laboratorio virtual">
+                <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d" alt="exploración">
+                <img src="https://images.unsplash.com/photo-1529336953122-3a2f2c4e9b6b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e" alt="gamificacion">
+              </div>
+            </div>
+
+            <div style="margin-top:10px" class="btn-row">
+              <button class="btn accent3" data-open="m-descub">Ver + (multimedia)</button>
+              <button class="btn accent3" onclick="highlight('descub')">Resaltar en gráfico</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Embedded summary graphic -->
+        <div style="margin-top:18px" class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <h3 style="margin:0">Gráfico comparativo: énfasis por teoría</h3>
+              <div class="muted" style="margin-top:6px">Comparación visual de foco: aprendizaje activo · metacognición · exploración</div>
+            </div>
+            <div class="legend">
+              <div class="item"><div class="circle" style="background:var(--accent-1)"></div><div class="muted">Constructivismo</div></div>
+              <div class="item"><div class="circle" style="background:var(--accent-2)"></div><div class="muted">Cognitivismo</div></div>
+              <div class="item"><div class="circle" style="background:var(--accent-3)"></div><div class="muted">Descubrimiento</div></div>
+            </div>
+          </div>
+
+          <div class="chart-wrap" style="margin-top:12px">
+            <!-- Simple radar-like bars using SVG -->
+            <svg viewBox="0 0 700 220" width="100%" height="220" role="img" aria-label="Gráfico comparativo">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#2f8fd1"/><stop offset="1" stop-color="#1b6fb0"/></linearGradient>
+                <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#2fbf82"/><stop offset="1" stop-color="#1fa766"/></linearGradient>
+                <linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#ff9b5a"/><stop offset="1" stop-color="#ff6f08"/></linearGradient>
+              </defs>
+
+              <!-- Labels -->
+              <text x="40" y="28" fill="#a9b7c7" font-size="13">Enfoque</text>
+              <text x="170" y="28" fill="#a9b7c7" font-size="13">Aprendizaje activo</text>
+              <text x="350" y="28" fill="#a9b7c7" font-size="13">Metacognición</text>
+              <text x="530" y="28" fill="#a9b7c7" font-size="13">Exploración</text>
+
+              <!-- Constructivismo bars -->
+              <rect x="160" y="42" width="230" height="18" rx="8" fill="url(#g1)" opacity="0.95"></rect>
+              <rect x="340" y="42" width="120" height="18" rx="8" fill="url(#g1)" opacity="0.85"></rect>
+              <rect x="520" y="42" width="160" height="18" rx="8" fill="url(#g1)" opacity="0.85"></rect>
+              <text x="130" y="56" fill="#cfe6ff" font-size="12">Constructivismo</text>
+
+              <!-- Cognitivismo bars -->
+              <rect x="160" y="80" width="160" height="18" rx="8" fill="url(#g2)" opacity="0.95"></rect>
+              <rect x="340" y="80" width="260" height="18" rx="8" fill="url(#g2)" opacity="0.95"></rect>
+              <rect x="520" y="80" width="80" height="18" rx="8" fill="url(#g2)" opacity="0.85"></rect>
+              <text x="130" y="94" fill="#dbffef" font-size="12">Cognitivismo</text>
+
+              <!-- Descubrimiento bars -->
+              <rect x="160" y="118" width="200" height="18" rx="8" fill="url(#g3)" opacity="0.95"></rect>
+              <rect x="340" y="118" width="90" height="18" rx="8" fill="url(#g3)" opacity="0.85"></rect>
+              <rect x="520" y="118" width="260" height="18" rx="8" fill="url(#g3)" opacity="0.95"></rect>
+              <text x="130" y="132" fill="#fff3e6" font-size="12">Descubrimiento</text>
+
+              <!-- mini keys -->
+              <g transform="translate(160,158)">
+                <rect width="14" height="14" rx="3" fill="url(#g1)"></rect>
+                <text x="22" y="12" fill="#a9b7c7" font-size="12">Aprendizaje activo</text>
+              </g>
+              <g transform="translate(340,158)">
+                <rect width="14" height="14" rx="3" fill="url(#g2)"></rect>
+                <text x="22" y="12" fill="#a9b7c7" font-size="12">Metacognición</text>
+              </g>
+              <g transform="translate(520,158)">
+                <rect width="14" height="14" rx="3" fill="url(#g3)"></rect>
+                <text x="22" y="12" fill="#a9b7c7" font-size="12">Exploración</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <footer>
+          Tip: puedes usar este diseño como guía para construir la página en Genially: cuadros, popups y botones con enlaces a videos o documentos.
+        </footer>
+      </section>
+
+      <!-- side column -->
+      <aside class="side">
+        <div class="card-small">
+          <h4 style="margin:0">Recursos sugeridos</h4>
+          <p class="muted" style="margin-top:8px">Videos y lecturas que puedes enlazar desde Genially</p>
+          <ul style="margin:8px 0 0 18px;color:var(--muted)">
+            <li>Constructivismo: "Aprendizaje basado en proyectos" (YouTube)</li>
+            <li>Cognitivismo: "Metacognición en el aula" (YouTube)</li>
+            <li>Descubrimiento: "Gamificación y laboratorios virtuales" (YouTube)</li>
+          </ul>
+        </div>
+
+        <div class="card-small">
+          <h4 style="margin:0">Plantilla PowerPoint</h4>
+          <p class="muted" style="margin-top:8px">Ya tienes un PPT editable. Sube ese PPT a Genially y completa con estos recursos interactivos.</p>
+        </div>
+
+        <div class="card-small center">
+          <h4 style="margin:6px 0">Guía rápida para embeber</h4>
+          <p class="muted" style="font-size:13px;margin:6px 0">1) Hostea este archivo → 2) Copia URL pública → 3) En Genially: Insert → Embed → pega URL</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modal templates -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close" onclick="closeModal()">✕ Cerrar</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // Data para popups (puedes editar URLs de imagen y videos)
+    const resources = {
+      construct: {
+        title: "Constructivismo — Recursos",
+        img: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=6f3b8528c3f0b7d71df3e1e0ce7b6a6f",
+        text: "<strong>Principios:</strong> Aprendizaje como construcción activa, trabajo colaborativo y resolución de problemas reales.<br><strong>Docente:</strong> Mediador y diseñador de actividades auténticas.<br><strong>Aplicación digital:</strong> LMS, wikis, proyectos colaborativos y realidad virtual.",
+        video: "https://www.youtube.com/embed/Z5kYF7Y8eT0" // SUGERENCIA: cambiar por vídeo real
+      },
+      cogni: {
+        title: "Cognitivismo — Recursos",
+        img: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=76a8f3c9a9b4b2e2f636c5b6e5a3f6c1",
+        text: "<strong>Principios:</strong> Estructuras cognitivas, esquemas y metacognición.<br><strong>Docente:</strong> Activa esquemas y promueve autorregulación.<br><strong>Aplicación digital:</strong> Mapas conceptuales, RA y simuladores.",
+        video: "https://www.youtube.com/embed/3u1YqkqLwpo"
+      },
+      descubr: {
+        title: "Aprendizaje por descubrimiento — Recursos",
+        img: "https://images.unsplash.com/photo-1555949963-aa79dcee981d?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=6b2c8a7d3e5f4a2b1c0d9e8f7a6b5c4d",
+        text: "<strong>Principios:</strong> Exploración, indagación y motivación intrínseca.<br><strong>Docente:</strong> Diseñador de situaciones problema.<br><strong>Aplicación digital:</strong> Laboratorios virtuales, gamificación y simuladores.",
+        video: "https://www.youtube.com/embed/8QW6wGz9Zf8"
+      }
+    };
+
+    // abrir modales desde botones
+    document.querySelectorAll('[data-open]').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        const id = e.currentTarget.getAttribute('data-open');
+        if(id === 'm-construct') openModal(resources.construct);
+        if(id === 'm-cogni') openModal(resources.cogni);
+        if(id === 'm-descub') openModal(resources.descubr);
+      });
+    });
+
+    function openModal(data){
+      const cont = document.getElementById('modalContent');
+      cont.innerHTML = `
+        <h2 id="modalTitle" style="margin:0 0 8px">${data.title}</h2>
+        <div class="media-row" style="margin-top:8px">
+          <div>
+            <img class="illustration" src="${data.img}" alt="${data.title}">
+            <p style="margin-top:10px;color:var(--muted)">${data.text}</p>
+          </div>
+          <div>
+            <iframe class="video-frame" src="${data.video}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <div style="margin-top:8px;color:var(--muted);font-size:13px">Sugerencia: Inserta este vídeo en Genially mediante "Insert > Media > YouTube" si usas la plantilla.</div>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal').classList.add('show');
+      document.getElementById('modal').setAttribute('aria-hidden','false');
+    }
+    function closeModal(){
+      document.getElementById('modal').classList.remove('show');
+      document.getElementById('modal').setAttribute('aria-hidden','true');
+    }
+
+    // highlight function - animate small pulse on chart (mock)
+    function highlight(which){
+      const svgs = document.querySelectorAll('svg rect');
+      // simple animation: pulse opacity of associated group
+      if(which === 'construct'){
+        svgs[0].animate([{opacity:1},{opacity:0.5},{opacity:1}],{duration:700,iterations:2});
+        svgs[1].animate([{opacity:1},{opacity:0.6},{opacity:1}],{duration:700,iterations:2});
+      } else if(which === 'cogni'){
+        svgs[3].animate([{opacity:1},{opacity:0.5},{opacity:1}],{duration:700,iterations:2});
+        svgs[4].animate([{opacity:1},{opacity:0.6},{opacity:1}],{duration:700,iterations:2});
+      } else {
+        svgs[6].animate([{opacity:1},{opacity:0.5},{opacity:1}],{duration:700,iterations:2});
+        svgs[7].animate([{opacity:1},{opacity:0.6},{opacity:1}],{duration:700,iterations:2});
+      }
+    }
+
+    // close modal on ESC
+    window.addEventListener('keydown', e=>{
+      if(e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
